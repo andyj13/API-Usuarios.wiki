@@ -1,26 +1,55 @@
-# Software para Departamento de Drenajes de Quetzaltenango
+# Aplicación Web para el Departamento de Drenajes de Quetzaltenango
 ***
-## Estructura y Contenido
+## Descripción General
 
-* **Definición General del proyecto**
-El proyecto consta de 2 aplicaciones que vendrían siendo parte de un sistema mayor para la dirección de drenajes, por orden de prioridad, la primera es la denominada “control de expedientes” y la segunda “control de padrón de usuarios”. Más adelante se determinarán las duraciones del desarrollo e implementación de cada una y de esta manera determinar si el actual proyecto abarcará las 2 aplicaciones o solo la del Control de Expedientes.
-Es decir entonces que, el proyecto consta de 2 aplicaciones capaces de operar independientemente entre ellas, lo cual se implementa de forma óptima mediante una arquitectura orientada a servicios (SOA)
+### **Definición General del proyecto**
+La dirección de drenajes y alcantarillados del municipio de Quetzaltenango realiza tareas que implican la manipulación de grandes cantidades de información y documentos que están relacionadas con proyectos a realizarse en el municipio de Quetzaltenango y con los pobladores que hacen uso de la red de drenajes al ser titulares de un domicilio.
+Al empezar a percibir la poca facilidad para manejar esta gran cantidad de información en papel y en archivos físicos, empieza también a surgir la necesidad y la idea de implementar un método que optimice la administración de toda la información y documentos permitiendo que toda la información quede almacenada de forma sistemática pudiendo realizar búsquedas y consultas de los registros almacenados, así como también almacenar más información de forma ordenada y entendible.
+Es tal el motivo del actual documento, donde se analiza y estudia las implicaciones que lleva en cuanto a tiempo, posibles soluciones, diseños, etc. de la realización de este proyecto, por medio del cual se busca suplir las necesidades ya mencionadas y que se presentan en Dirección de Drenajes y Alcantarillados.
 
-* **Especificación de requerimientos del proyecto**
+
+### **Especificación de requerimientos del proyecto**
 En el presente documento se analizan 2 aplicaciones que vendrían siendo parte de un sistema mayor para la dirección de drenajes, por orden de prioridad, la primera es la denominada “control de expedientes” y la segunda “control de padrón de usuarios”. Más adelante se determinarán las duraciones del desarrollo e implementación de cada una y de esta manera determinar si el actual proyecto abarcará las 2 aplicaciones o solo la del Control de Expedientes.
-Es decir entonces que, el proyecto consta de 2 aplicaciones capaces de operar independientemente entre ellas, lo cual se implementa de forma óptima mediante una arquitectura orientada a servicios (SOA)
+Es decir entonces que, el proyecto consta de 2 aplicaciones capaces de operar independientemente entre ellas, lo cual se implementa de forma óptima mediante una arquitectura Rest.
 
-* **Procedimientos de instalación y pruebas**
+## **Procedimientos de instalación y pruebas**
+### Implementación
+#### **Instalación de Red**
++ **Servidor** Físico, que tenga instalado un sistema operativo, donde se almacenará la aplicación de drenajes, y sea accedida a través de la red. Es la parte
+central de todo el sistema, donde los usuarios acceden para almacenar información.
+
++ **Ordenadores** Se requieren cuatro computadoras que se distribuirán para la administración de la aplicación web (Director, secretario, jefaturas).
+
++ **Tarjetas o placas de interfaz de red** Las cuatro computadoras se deben conectar a la red de internet, por lo que debe contar con una tarjeta de red en cada uno de los equipos.
+
++ **Sistema de cableado**
+
++ **Routers y bridges** Se utiliza de acuerdo a la distribución de red con la que cuenta actualmente la municipalidad, para conectarse a la red más cercana y evitar la pérdida de conexión, debido a la capacidad del cable.
+
+#### Topología de red
+La Municipalidad de Quetzaltenango cuenta con veintiún departamentos, que son parcial y totalmente independientes de otros departamentos; de esta manera cada una de las áreas está en un segmento de red que es administrada desde el centro de informática.
+Las restricciones de acceso se hacen de acuerdo al tipo de trabajo que realiza cada
+una de estas áreas.
+
+La topología actual es tipo **árbol**, permitiendo la correcta distribución de cada departamento y la rápida comunicación entre los departamentos que comparten información complementaria.
+
+#### Instalación Aplicación
+
 ***
 ## Arquitectura del sistema
 
-* **Diseño del modelo de datos**
+### **Diseño del modelo de datos**
+#### Aspectos Generales
+Tecnologías utilizadas y/o lenguajes de programación.
+* HTML
+* Python
+* Apache
 
 ![alt text][logo]
 
 [logo]: https://www.python.org/static/opengraph-icon-200x200.png "Logo Title Text 2"
 
-El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del todo el proyecto. Su nombre no afecta a Django; por tanto podrías renombrarlo a otro que desees.
+El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del todo el proyecto. Su nombre no afecta a Django; por tanto podremos renombrarlo a otro nombre que desees.
 
 + **manage.py:** Es una utilidad en línea de comandos que te permite interactuar con el proyecto Django de diversas formas. Puede leer muchos más detalles sobre el fichero manage.py en django-admin.py and manage.py (En inglés)
 + **Los subdirectorios** _APIExpedientes/_ y _APIUsuarios_ es el paquete real de Python para el proyecto. Su nombre es el paquete de Python que necesitaremos importar en el desarrollo de la aplicación.
@@ -33,10 +62,19 @@ El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del t
 
 + **subdirectorios/wsgi.py:** Es el punto de entrada para los servidores web compatibles con WSGI (Web Server Gateway Interface)
 
-* **Descripción de procesos y servicios ofrecidos por el sistema**
+### **Descripción de procesos y servicios ofrecidos por el sistema**
 
-servicios
-* **Especificación técnica de la API**
+
+### **Especificación técnica de la API**
+#### App Padrón de Usuarios
+El objetivo que tendrá esta aplicación dentro de la dirección será el facilitar el manejo de la información de los usuarios de la red de drenajes del municipio. Es decir automatizar tareas como registrar usuarios, hacer consultas de estos usuarios, llevar registro también de las denuncias que se hacen con respecto al uso indebido del drenaje y también de reportes que se generan.
+
+**Módulos de la Aplicación**
++ Listado de Usuarios
++ Búsqueda de Usuarios
++ Información sobre Usuarios
++ Denuncias
++ Reportes
 
 | API Usuarios      |Conexión         | API Expedientes  |
 | ------------- |:-------------:| -----:|
@@ -48,12 +86,49 @@ servicios
 | ------------- |:-------------:| -----:|
 | Verificación    | < | Metodos |
 | Json   | > | Obtener |
+
+
+#### App Control de Expedientes
+La aplicación tiene como objetivo automatizar las tareas concernientes a el registro y manejo de los expedientes de las solicitudes de proyecto, asegurando la confidencialidad, disponibilidad e integridad de la información.
+
+**Módulos de la Aplicación**
++ Auntenticacion del Usuarios
++ Creación de Expedientes
++ Edición de Expedientes
++ Búsqueda de Expedientes
++ Autorización de Expedientes
++ Reportes
+
+#### **EndPoints**
+
+#### Autenticación
+**Autenticación con JSON Web Tokens**  
+El estándar para este tipo de autenticación es utilizar JSON Web Tokens (JWT). Cada petición HTTP que haga el usuario va acompañada de un Token en la cabecera. Este Token no es más que una firma cifrada que permite a nuestro API identificar al usuario.
+#### Seguridad
+
 ***
 ## Aspectos relevantes
-#### Autores
-#### Licencias
+
+### Autores
+### Licencias
+**GPL**
+Es la licencia de derecho de autor más ampliamente usada en el mundo del software libre y código abierto,y garantiza a los usuarios finales (personas, organizaciones, compañías) la libertad de usar, estudiar, compartir (copiar) y modificar el software.
+
+La *aplicación web* trabajará bajo los acuerdos y condiciones de GPL, ya que este permite a
+terceros poder aportar y hacer crecer la plataforma, en caso de que el grupo decida, podría
+liberar el código fuente para que sea utilizado por otros gobiernos.
 ***
 ## Herramientas
+#### Maquetación
+
+#### Editores de texto
+**Atom**
+Editor de texto moderno, accesible, edición multiplataforma, gestor de paquetes
+incorporado, ayuda en la escritura de código con autocompletado inteligente y flexible,
+buscador de archivos, división de interfaz en varios paneles, busca, ve y reemplaza texto en
+un archivo o en todo el proyecto. Es una aplicación de escritorio integrado con HTML,
+JavaScript, CSS y Node.js.
 ***
 ## FAQs
-+ **¿Qué demonios hago acá?**
++ **¿Qué es lo que necesitas?**
+No necesito nada jaja
