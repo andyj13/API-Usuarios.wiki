@@ -103,7 +103,9 @@ La aplicación tiene como objetivo automatizar las tareas concernientes a el reg
 
 #### **EndPoints**
 
-#### Autenticación
+
+### Autenticación
+
 **Autenticación con JSON Web Tokens**  
 El estándar para este tipo de autenticación es utilizar JSON Web Tokens (JWT). Cada petición HTTP que haga el usuario va acompañada de un Token en la cabecera. Este Token no es más que una firma cifrada que permite a nuestro API identificar al usuario.
 #### Seguridad
@@ -121,7 +123,7 @@ terceros poder aportar y hacer crecer la plataforma, en caso de que el grupo dec
 liberar el código fuente para que sea utilizado por otros gobiernos.
 ***
 ## Herramientas
-#### Maquetación
+### Maquetación
 
 **NodeJS**
 
