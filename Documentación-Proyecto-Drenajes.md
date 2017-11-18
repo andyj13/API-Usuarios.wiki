@@ -125,6 +125,10 @@ liberar el código fuente para que sea utilizado por otros gobiernos.
 
 **NodeJS**
 
+
+![alt text](https://camo.githubusercontent.com/b6ba9075a54c192efc59bba53c92e7c23ec8cfe8/68747470733a2f2f63646e2e7261776769742e636f6d2f67696c626172626172612f6c6f676f732f653762316463323636366333646162653663313237366162643061373637623665626436616634332f6c6f676f732f6e6f64656a732d69636f6e2e737667 "")
+
+
 El entorno de programación basado en Javascript , se está convirtiendo en un habitual entre los programadores de aplicaciones que quieren rentabilizar al máximo sus horas de código, y es que su entrada y salida de datos en arquitectura orientada a objetos y su nivel de programación desde la capa de servidor, hace de este entorno un muy versátil herramienta de desarrollo.
 
 +  **Instalación**
@@ -146,6 +150,10 @@ El entorno de programación basado en Javascript , se está convirtiendo en un h
   `make install`
 
 **Yeoman**
+
+![alt text](https://avatars0.githubusercontent.com/u/1714870?s=200&v=4 "")
+
+
 + Yeoman es un conjunto de herramientas compuesto por Yo, Bower y Grunt , con el que se puede tener en menos de 5 minutos el esqueleto de tu proyecto web.
 + La instalación de Yeoman es muy sencilla, pero como requisito debemos de tener instalado Node.js y NPM .
 + **Instalación**
@@ -170,6 +178,10 @@ El entorno de programación basado en Javascript , se está convirtiendo en un h
 
 
 **Atom**
+
+![alt text](https://discourse-cdn-sjc1.com/business/uploads/github_atom/490/d8548f4ce56f1599.png "")
+
+
 Editor de texto moderno, accesible, edición multiplataforma, gestor de paquetes
 incorporado, ayuda en la escritura de código con autocompletado inteligente y flexible,
 buscador de archivos, división de interfaz en varios paneles, busca, ve y reemplaza texto en
@@ -182,6 +194,9 @@ JavaScript, CSS y Node.js.
 
 ***
 ## FAQs
+
+![alt text](https://d30y9cdsu7xlg0.cloudfront.net/png/60319-200.png "")
+
 + **¿Qué necesito para instalar mi aplicación?**
 
   Esta en el documento.
