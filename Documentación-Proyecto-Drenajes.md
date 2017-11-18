@@ -9,7 +9,7 @@ Es tal el motivo del actual documento, donde se analiza y estudia las implicacio
 
 
 ### **Especificación de requerimientos del proyecto**
-En el presente documento se analizan 2 aplicaciones que vendrían siendo parte de un sistema mayor para la dirección de drenajes, por orden de prioridad, la primera es la denominada “control de expedientes” y la segunda “control de padrón de usuarios”. Más adelante se determinarán las duraciones del desarrollo e implementación de cada una y de esta manera determinar si el actual proyecto abarcará las 2 aplicaciones o solo la del Control de Expedientes.
+En el presente documento se analizan 2 aplicaciones que vendrían siendo parte de un sistema mayor para la dirección de drenajes, por orden de prioridad, la primera es la denominada “control de expedientes” y la segunda “control de padrón de usuarios”. Más adelante se determinarán las duraciones del desarrollo e implementación de cada una y de esta manera determinar si el actual proyecto abarcará las 2 aplicaciones o solo []()a del Control de Expedientes.
 Es decir entonces que, el proyecto consta de 2 aplicaciones capaces de operar independientemente entre ellas, lo cual se implementa de forma óptima mediante una arquitectura Rest.
 
 ## **Procedimientos de instalación y pruebas**
@@ -44,10 +44,12 @@ Tecnologías utilizadas y/o lenguajes de programación.
 * HTML
 * Python
 * Apache
+* JavaScript
 
 ![alt text][logo]
 
-[logo]: https://www.python.org/static/opengraph-icon-200x200.png "Logo Title Text 2"
+[logo]: https://www.python.org/static/opengraph-icon-200x200.png
+
 
 El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del todo el proyecto. Su nombre no afecta a Django; por tanto podremos renombrarlo a otro nombre que desees.
 
@@ -121,14 +123,65 @@ liberar el código fuente para que sea utilizado por otros gobiernos.
 ## Herramientas
 #### Maquetación
 
+**NodeJS**
+
+El entorno de programación basado en Javascript , se está convirtiendo en un habitual entre los programadores de aplicaciones que quieren rentabilizar al máximo sus horas de código, y es que su entrada y salida de datos en arquitectura orientada a objetos y su nivel de programación desde la capa de servidor, hace de este entorno un muy versátil herramienta de desarrollo.
+
++  **Instalación**
+
+  `apt-get install Python`
+
+  `apt-get update`
+
+  `apt-get upgrade`
+
+  Descargar el compreso de NodeJS
+
+  `tar xfz node-v0.10.18.tar.gz`
+
+  `cd node-v0.10.18/`
+
+  `./configure`
+
+  `make install`
+
+**Yeoman**
++ Yeoman es un conjunto de herramientas compuesto por Yo, Bower y Grunt , con el que se puede tener en menos de 5 minutos el esqueleto de tu proyecto web.
++ La instalación de Yeoman es muy sencilla, pero como requisito debemos de tener instalado Node.js y NPM .
++ **Instalación**
+
+  `npm install -g yo bower grunt-cli `
+
++ **Generador** una vez finalizado el proceso de instalación, para poder crear nuestro primer esqueleto lo primero que tenemos que hacer es instalar uno de los muchos generadores que tenemos disponibles , busca y elige el que más se acerque a las necesidades de tu proyecto para crear el contenido.
+  `npm install -g generator-webapp `
+
++ **Creando proyecto** Creando estructura de proyecto:
+
+  `mkdir /home/tuUsuario/nuevoProyecto`
+
+  `cd /home/tuUsuario/nuevoProyecto  `
+
+  Ejecutamos el generador
+
+  `yo miwebapp  `
+
+
 #### Editores de texto
+
+
 **Atom**
 Editor de texto moderno, accesible, edición multiplataforma, gestor de paquetes
 incorporado, ayuda en la escritura de código con autocompletado inteligente y flexible,
 buscador de archivos, división de interfaz en varios paneles, busca, ve y reemplaza texto en
 un archivo o en todo el proyecto. Es una aplicación de escritorio integrado con HTML,
 JavaScript, CSS y Node.js.
+
+ +  **Instalación** Se direcciona a la pagina y se descarga el archivo para luego usar un gestor de paquetes e instalarlo.
+
+ [Link a página oficial de Atom ](https://atom.io/)
+
 ***
 ## FAQs
-+ **¿Qué es lo que necesitas?**
-No necesito nada jaja
++ **¿Qué necesito para instalar mi aplicación?**
+
+  Esta en el documento.
