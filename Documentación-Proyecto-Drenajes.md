@@ -3,9 +3,9 @@
 ## Descripción General
 
 ### **Definición General del proyecto**
-La dirección de drenajes y alcantarillados del municipio de Quetzaltenango realiza tareas que implican la manipulación de grandes cantidades de información y documentos que están relacionadas con proyectos a realizarse en el municipio de Quetzaltenango y con los pobladores que hacen uso de la red de drenajes al ser titulares de un domicilio.
-Al empezar a percibir la poca facilidad para manejar esta gran cantidad de información en papel y en archivos físicos, empieza también a surgir la necesidad y la idea de implementar un método que optimice la administración de toda la información y documentos permitiendo que toda la información quede almacenada de forma sistemática pudiendo realizar búsquedas y consultas de los registros almacenados, así como también almacenar más información de forma ordenada y entendible.
-Es tal el motivo del actual documento, donde se analiza y estudia las implicaciones que lleva en cuanto a tiempo, posibles soluciones, diseños, etc. de la realización de este proyecto, por medio del cual se busca suplir las necesidades ya mencionadas y que se presentan en Dirección de Drenajes y Alcantarillados.
+La dirección de drenajes y alcantarillados del municipio de Quetzaltenango realiza tareas que implican la manipulación de grandes cantidades de información y documentos que están relacionados con proyectos a realizarse en el municipio de Quetzaltenango y con los pobladores que hacen uso de la red de drenajes al ser titulares de un domicilio.
+Al empezar a percibir la poca facilidad para manejar esta gran cantidad de información en papel y en archivos físicos, empieza también a surgir la necesidad y la idea de implementar una solución que optimice la administración de toda la información y documentos permitiendo que toda la información quede almacenada de forma sistemática pudiendo realizar búsquedas y consultas de los registros almacenados, así como también almacenar más información de forma ordenada y entendible.
+Es tal el motivo del actual documento, donde se analizan y estudian las implicaciones que lleva en cuanto a tiempo, posibles soluciones, diseños, etc. de la realización de este proyecto, por medio del cual se busca suplir las necesidades ya mencionadas y que se presentan en Dirección de Drenajes y Alcantarillados.
 
 
 ### **Especificación de requerimientos del proyecto**
@@ -27,7 +27,7 @@ central de todo el sistema, donde los usuarios acceden para almacenar informaci�
 + **Routers y bridges** Se utiliza de acuerdo a la distribución de red con la que cuenta actualmente la municipalidad, para conectarse a la red más cercana y evitar la pérdida de conexión, debido a la capacidad del cable.
 
 #### Topología de red
-La Municipalidad de Quetzaltenango cuenta con veintiún departamentos, que son parcial y totalmente independientes de otros departamentos; de esta manera cada una de las áreas está en un segmento de red que es administrada desde el centro de informática.
+La Municipalidad de Quetzaltenango cuenta con veintiún departamentos, que son parcial y totalmente independientes de otros; de esta manera cada una de las áreas está contenida en un segmento de red que es administrada desde el centro de informática.
 Las restricciones de acceso se hacen de acuerdo al tipo de trabajo que realiza cada
 una de estas áreas.
 
@@ -51,16 +51,16 @@ Tecnologías utilizadas y/o lenguajes de programación.
 [logo]: https://www.python.org/static/opengraph-icon-200x200.png
 
 
-El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del todo el proyecto. Su nombre no afecta a Django; por tanto podremos renombrarlo a otro nombre que desees.
+El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del todo el proyecto. Su nombre no afecta a Django; por tanto es posible renombrarlo con el nombre que el usuario desee.
 
-+ **manage.py:** Es una utilidad en línea de comandos que te permite interactuar con el proyecto Django de diversas formas. Puede leer muchos más detalles sobre el fichero manage.py en django-admin.py and manage.py (En inglés)
-+ **Los subdirectorios** _APIExpedientes/_ y _APIUsuarios_ es el paquete real de Python para el proyecto. Su nombre es el paquete de Python que necesitaremos importar en el desarrollo de la aplicación.
++ **manage.py:** Es una utilidad en línea de comandos que permite interactuar con el proyecto Django de diversas formas. Se pueden leer muchos más detalles sobre el fichero manage.py en django-admin.py and manage.py (En inglés)
++ **Los subdirectorios** _APIExpedientes/_ y _APIUsuarios_ es el paquete real de Python para el proyecto. Su nombre es el paquete de Python que se necesita importar en el desarrollo de la aplicación.
 
 + **/__init__.py:** Este es un fichero vacío que dice a Python que este directorio debe ser considerado como un paquete de Python.
 
-+ **subdirectorios/settings.py**: Fichero de configuración de nuestro proyecto Django.
++ **subdirectorios/settings.py**: Fichero de configuración del proyecto de Django.
 
-+ **subdirectorios/urls.py:** En este fichero están las declaraciones de direcciones URL de nuestro proyecto Django; es como una “tabla de contenido” de la web generada por Django.
++ **subdirectorios/urls.py:** En este fichero están las declaraciones de direcciones URL del proyecto Django; es como una “tabla de contenido” de la web generada por Django.
 
 + **subdirectorios/wsgi.py:** Es el punto de entrada para los servidores web compatibles con WSGI (Web Server Gateway Interface)
 
@@ -69,7 +69,7 @@ El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del t
 
 ### **Especificación técnica de la API**
 #### App Padrón de Usuarios
-El objetivo que tendrá esta aplicación dentro de la dirección será el facilitar el manejo de la información de los usuarios de la red de drenajes del municipio. Es decir automatizar tareas como registrar usuarios, hacer consultas de estos usuarios, llevar registro también de las denuncias que se hacen con respecto al uso indebido del drenaje y también de reportes que se generan.
+El objetivo que tendrá esta aplicación dentro de la dirección será el de facilitar el manejo de la información de los usuarios de la red de drenajes del municipio. Es decir automatizar tareas como registrar usuarios, hacer consultas de dichos usuarios, también llevar registro de las denuncias que se hacen con respecto al uso indebido del drenaje y también de reportes que se generan.
 
 **Módulos de la Aplicación**
 + Listado de Usuarios
@@ -91,7 +91,7 @@ El objetivo que tendrá esta aplicación dentro de la dirección será el facili
 
 
 #### App Control de Expedientes
-La aplicación tiene como objetivo automatizar las tareas concernientes a el registro y manejo de los expedientes de las solicitudes de proyecto, asegurando la confidencialidad, disponibilidad e integridad de la información.
+La aplicación tiene como objetivo automatizar las tareas conscernientes al registro y manejo de los expedientes de las solicitudes de proyecto, asegurando la confidencialidad, disponibilidad e integridad de la información.
 
 **Módulos de la Aplicación**
 + Auntenticacion del Usuarios
