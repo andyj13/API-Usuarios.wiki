@@ -105,13 +105,13 @@ Copiar la carpeta APIExpedientes a Apache
 -Editar el archivo Settings contenida en la ruta C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/settings.py
 - Agregar al final del archivo estas lineas
 
-    STATICFILES_DIRS = (
+    'STATICFILES_DIRS = (
 
     \# BASE_DIR,
 
     )
 
-    STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+    STATIC_ROOT = os.path.join(BASE_DIR, 'static')'
 
 -Buscar la linea DEBUG y ponerlo en False
 
