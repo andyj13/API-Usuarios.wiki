@@ -106,9 +106,9 @@ La aplicación tiene como objetivo automatizar las tareas conscernientes al regi
 ### **Diseño de la estructura de la interfaz web**
 La aplicación web fue desarrollada con el lenguaje JavaScript, mediante el apoyo de un marco de trabajo llamado AngularJs en su versión 1.6 la cual se encarga de generar la estructura de un proyecto de JavaScritp, la cual se describe a continuación:
 
-![alt text][logo]
+![alt text][logo1]
 
-[logo]: http://www.script-tutorials.com/demos/359/thumb.png
+[logo1]: http://www.script-tutorials.com/demos/359/thumb.png
 
 ### **Descripción de procesos y servicios ofrecidos por el sistema**
 
