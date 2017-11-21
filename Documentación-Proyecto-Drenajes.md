@@ -37,21 +37,19 @@ La topología actual es tipo **árbol**, permitiendo la correcta distribución d
 
 ***
 ## Arquitectura del sistema
-La arquitectura de este sistema es una arquitectura orientada a servicios (SOA), es decir que consta de una aplicación que se encarga únicamente de manejar los datos de la base datos (API), y por otro lado se tendrá la aplicación web que brindará el entorno visual para que todos los usuarios de la Dirección de Drenajes empiecen a tener control digitalizado de toda su información.
-Viendo el sistema ya como una aplicación, consta de dos carpetas principales, una para la API (Interfaz de Programación de Aplicaciones. Del inglés) llamada "API-Usuarios" y otra para la aplicación web llamada "DrenajesWebInterfaz". Más adelante se detallará el contenido de ambas carpetas.
 
-### **Tecnologías utilizadas y/o lenguajes de programación**
+### **Diseño del modelo de datos**
+#### Aspectos Generales
+Tecnologías utilizadas y/o lenguajes de programación.
 * HTML
 * Python
 * Apache
 * JavaScript
 
-### **Diseño de la estructura de la api**
-La api fue creada con el lenguaje python, con un marco de trabajo llamado DJango en su version 1.11, la cual se encarga de definir una estructura para un proyecto hecho en python, a continuación maś detalles:
-
 ![alt text][logo]
 
 [logo]: https://www.python.org/static/opengraph-icon-200x200.png
+
 
 El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del todo el proyecto. Su nombre no afecta a Django; por tanto es posible renombrarlo con el nombre que el usuario desee.
 
@@ -65,6 +63,9 @@ El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del t
 + **subdirectorios/urls.py:** En este fichero están las declaraciones de direcciones URL del proyecto Django; es como una “tabla de contenido” de la web generada por Django.
 
 + **subdirectorios/wsgi.py:** Es el punto de entrada para los servidores web compatibles con WSGI (Web Server Gateway Interface)
+
+### **Descripción de procesos y servicios ofrecidos por el sistema**
+
 
 ### **Especificación técnica de la API**
 #### App Padrón de Usuarios
@@ -101,16 +102,311 @@ La aplicación tiene como objetivo automatizar las tareas conscernientes al regi
 + Reportes
 
 #### **EndPoints**
+Respondiendo a la forma de comunicarse de una aplicación REST, se definieron los siguientes EndPoints:
+
++ **Agregar usuarios**
+(expedientes/user)
+
+	POST
+	{
+		“username”:”paquito”,
+
+		“password”:”1234”,
+
+		“rol”:{“pk”:1},
+
+		“email”:”correo”,
+
+		“is_active”:1,
+
+		“codigo”:”EXP005”
+	}
+
+El codigo es tipo varchar(6)
+
++ **Login**
+(/expedientes/user/login)
+
+POST: Usuario, contraseña
+{
+
+	"username":"Lucia",
+
+	"password":"1234"
+
+}
 
 
-### **Diseño de la estructura de la interfaz web**
-La aplicación web fue desarrollada con el lenguaje JavaScript, mediante el apoyo de un marco de trabajo llamado AngularJs en su versión 1.6 la cual se encarga de generar la estructura de un proyecto de JavaScritp, la cual se describe a continuación:
+Respuesta : Token, id de usuario, username, tipo de usuario( secretaria, jefatura, director, asistente)
+{
 
-![alt text][logo1]
+    "rol": "Usuario",
 
-[logo1]: http://www.script-tutorials.com/demos/359/thumb.png
+    "success": true,
 
-### **Descripción de procesos y servicios ofrecidos por el sistema**
+    "token": "TOKENEXP006",
+
+    "id": 6
+
+    “username”: “Lucia”    
+}
+
++ **logout**
+(/expedientes/user/logout/)
+
+POST: Token
+
+{
+
+		“token”:”TOKENEXP006”
+
+{
+
+Respuesta: satisfactorio o no
+
+{
+
+			"success": true
+
+}
+
+
+
++ **No leidos**
+(/expedientes/expediente/noleidos/)
+
+POST: Token
+
+{
+
+		“token”:”TOKENEXP006”
+
+{
+
+GET:
+	Respuesta: número de expedientes no leídos de un solo usuario.
+
+{
+
+   		"numero": 2
+
+}
+
++ **Marcar como leído**
+(/expedientes/expediente/2/leido/)
+
+POST: Token
+
+{
+
+		"token":”token”
+
+}
+
+Respuesta: satisfactorio o no
+	{
+
+   		"success": true
+}
+
++ **Expediente**
+(/expedientes/expediente/informacion/<id_expediente>/)
+POST ó GET: Token
+	{
+		"token":”token”
+}
+
+En caso de GET, enviar el token en el header. Ejemplo en Postman
+GET /expedientes/expediente/informacion/1 HTTP/1.1
+Host: 127.0.0.1:8000
+Authorization: Beared TOKENEXP006
+
+Respuesta: informacion de expediente según tabla de la bd
+
+POST: toda la información de la tabla de expediente
+(/expedientes/expediente/nuevo)
+
+	Respuesta: exitoso o no
+
+PUT: toda la información de la tabla expediente
+(/expedientes/expediente/<id_expediente>/editar)
+
+	Respuesta: exitoso o no
+
+
++ **Requisitos**
+
+GET: id de expediente
+
+(/expedientes/requisito/expediente/<id_expediente>/informacion)
+
+	Respuesta: lista de todos los requisitos del expediente
+
+POST: toda la información para un nuevo requisito
+(/expedientes/requisito/expediente/<id_expediente>/crear)
+
+	Respuesta: exitoso o no
+
+PUT: toda la información para modificar un requisito
+(/expedientes/requisito/expediente/<id_expediente>/editar/<id_requisito>)
+
+	Respuesta: exitoso o no
+
++ **Observaciones**
+
+GET: id de expediente
+(/expedientes/observacion/expediente/<id_expediente>/informacion)
+
+	Respuesta: listado de observaciones del expediente
+
+POST: información para crear una nueva observación
+(/expedientes/observacion/expediente/<id_expediente>/crear)
+
+	{
+		"token":”token”,
+		“observacion”:”hola”
+	}
+
+	Respuesta: exitoso o no
+
++ **Transferencias**
+
+GET: id de expediente
+(/expedientes/actualizacion/expediente/<id_expediente>/trasnferencias)
+
+	Respuesta: listado de actualizaciones del expediente
+
+POST: información para crear la actualización
+(/expedientes/actualizacion/expediente/<id_expediente>/crear)
+
+	Respuesta: exitoso o no
+
+PUT: información para modificar en una actualización
+(/expedientes/actualizacion/expediente/<id_expediente>/editar/<id_actualizacion>)
+
+	Respuesta: exitoso o no
+
++ **Autorizado**
+
+PUT: id de expediente
+(/expedientes/expediente/2/autorizar/)
+
+	Respuesta: exitoso al marcar expediente como completado
+
++ **Búsqueda**
+
+(/expedientes/expediente/busqueda/<numero_pag>/)
+
+GET: string que va a buscar en todos los campos del expediente
+
+	Respuesta: informacion completa de los expedientes encontrados
+
++ **Búsqueda rápida**
+
+(/expedientes/expediente/busquedarapida/<id_expediente>/)
+
+GET: No. de expediente
+
+	Respuesta: estado actual,  tipo, remitente, fecha de ingreso, firma
+
++ **Estados**
+
+GET: id de expediente
+(/expedientes/estado/expediente/<id_expediente>/estados)
+
+	Respuesta: listado de estados del expediente
+
+POST: información para crear el estado
+(expedientes/estado/expediente/<id_expediente>/crear)
+
+	Respuesta: exitoso o no
+
++ **Roles**
+	(/expedientes/rol/usuarios/)
+
+	GET:
+
+		Respuesta: Lista de todos los usuarios con su rol, datos: nombre de usuario y rol
+
++ **Aceptar**
+	(/expedientes/expediente/2/aceptar/)
+
+	GET:
+		Respuesta: exitoso o no al marcar expediente como aceptado
+
++ **Confirmar**
+	(/expedientes/expediente/2/confirmar/)
+
+	GET:
+		Respuesta: exitoso o no al actualizar la fecha de recibido de la última transferencia del expediente
+
++ **Bandeja de entrada**
+
+
+	POST: (/expedientes/expediente/inbox/)
+		Body
+			{
+				“token”:”TOKENEXP006”
+			}
+
+		Respuesta: número de expedientes en la “bandeja de entrada” de un usuario
+			{
+		   		{
+						"id": 3122, //Numero del expediente (NO es el ID)
+						“user”: “sixpack”, //El usuario que transfirió el expediente
+						“subjet”: “nullam ac”, //El motivo por el cual se transfirió el expediente
+						“date”: “20/10/2017” //La fecha en que fue transferido
+					},
+
+		     {
+						"id": 4332,
+						“user”: “brandor”,
+						“subjet”: “nullam ac purus faucibus ornare suspendisse”,
+						“date”: “31/10/2017”
+				},
+
+		“META”: {
+				“datos”:total de expedientes del usuario de la bandeja de entrada,
+			“pagina”: numero de pagina,
+			“total pag”: numero total de expedientes por página,
+			}
+		}
+
+
++ **Bandeja de transferidos**
+
+	POST: (/expedientes/expediente/transferidos/)
+
+		Body
+			{
+				“token”:”TOKENEXP006”
+			}
+
+		Respuesta: número de expedientes en la “bandeja de entrada” de un usuario
+
+			{
+		   		{
+						"id": 3122, //Numero del expediente (NO es el ID)
+						“user”: “sixpack”, //El usuario que transfirió el expediente
+						“subjet”: “nullam ac”, //El motivo por el cual se transfirió el expediente
+						“date”: “20/10/2017” //La fecha en que fue transferido
+						“state”: 1 //Valor booleano para saber si está leido o no (0 no leido, 1 leido
+				 },
+				{
+					"id": 4332,
+					“user”: “brandor”,
+					“subjet”: “nullam ac purus faucibus ornare suspendisse”,
+					“date”: “31/10/2017”
+					“state”: 0
+				},
+
+		“META”: {
+				“datos”:total de expedientes del usuario de la bandeja de entrada,
+				“pagina”: numero de pagina,
+				“total pag”: numero total de expedientes por página,
+			}
+		}
+
 
 ### Autenticación
 
