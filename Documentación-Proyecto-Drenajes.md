@@ -110,6 +110,15 @@ La aplicación web fue desarrollada con el lenguaje JavaScript, mediante el apoy
 
 [logo1]: http://www.script-tutorials.com/demos/359/thumb.png
 
+La carpeta DrenajesWebInterfaz/ es la que contiene todo el proyecto, dicho de otra forma, es el proyecto y lleva dicho nombre. Esta carpeta a su vez contiene otras carpetas, de las cuales las únicas que nos interesan son las carpetas "app" y "bower_components", las cuales se detallan a continuación:
+
++ **app:** esta carpeta contiene la aplicación como tal, para esto se generan otras carpetas, de las cuales las que nos importan son las carpetas:
+  + *scripts:* que es la carpeta más importante ya que contiene todos los archivos con código de JavaScript, como por ejemplo app.js que viene siendo la "médula espinal" de la aplicación. Y luego está la carpeta "controllers", donde están almacenados los archivos que dan funcionalidad a las diferentes pantallas de la aplicación.
+  + *src, styles y views:* contienen archivos estáticos que forman el diseño y los efectos de las pantallas.
+
+
++ **bower_components:** esta carpeta contiene en esencia lo que es la herramienta angularjs, que es el responsable de que funcionen los archivos en las carpetas ya mencionadas.
+
 ### **Descripción de procesos y servicios ofrecidos por el sistema**
 
 ### Autenticación
