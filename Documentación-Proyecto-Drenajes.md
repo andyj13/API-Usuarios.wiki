@@ -106,8 +106,11 @@ Copiar la carpeta APIExpedientes a Apache
 - Agregar al final del archivo estas lineas
 
     STATICFILES_DIRS = (
+
     \# BASE_DIR,
+
     )
+
     STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 -Buscar la linea DEBUG y ponerlo en False
@@ -121,19 +124,20 @@ Agregar el archivo wsgi contenida en la API de expedientes a Apache24
 - Agregar al final del archivo lo siguiente
 
     <IfModule wsgi_module>
-      WSGIScriptAlias / C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/wsgi.py
+    WSGIScriptAlias / C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/wsgi.py
     
-      WSGIPythonPath C:/Python27/Lib/site-packages
+    WSGIPythonPath C:/Python27/Lib/site-packages
     
-      WSGIPythonHome "C:/Python27"
+    WSGIPythonHome "C:/Python27"
     
-      <Directory C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes >
-      <Files wsgi.py>
-        Require all granted
-      </Files>
-      </Directory>
+    <Directory C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes >
+    <Files wsgi.py>
+    Require all granted
+    </Files>
+    </Directory>
 
-Instrucciones:
+**Instrucciones:**
+
     Alias /media/ "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/media/"
     Alias /static/ "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/static/"
     
@@ -144,7 +148,6 @@ Instrucciones:
     <Directory "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/static">
     Require all granted
     </Directory>
-
 
     </IfModule>
 
