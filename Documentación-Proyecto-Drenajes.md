@@ -56,99 +56,108 @@ Paquete de anaconda de 32 bits
     - MySQL-python==1.2.5
 
 Descargar Apache 32 Bits Version 2.4.9
-Instrucciones:
-- Descomprimir rar
-- Mover carpeta Apache24 a C:/
-- Abrir CMD como administrador
-- Dirigirse por medio del CMD a la carpeta Apache24 localizada en C:/ "cd C:/Apache24/bin"
-- escribir en CMD "httpd.exe -k install"
-- Abrir el monitor de Apache
-- Iniciar el servicio de Apache
+
+**Instrucciones:**
+
+    - Descomprimir rar
+    - Mover carpeta Apache24 a C:/
+    - Abrir CMD como administrador
+    - Dirigirse por medio del CMD a la carpeta Apache24 localizada en C:/ "cd C:/Apache24/bin"
+    - escribir en CMD "httpd.exe -k install"
+    - Abrir el monitor de Apache
+    - Iniciar el servicio de Apache
 
 
 Agregar archivo mod_wsgi.so 32 bits a Apache
-Instrucciones:
-- Descomprimir mod_wsgi-4.5.19+ap24vc9-cp27-cp27m-.rar
-- Dirigirse a la carpeta mod_wsgi-4.5.19+ap24vc9-cp27-cp27m-/mod_wsgi/server
-- Copiar archivo "mod_wsgi.pyd"
-- Pegar el archivo "mod_wsgi.pyd" en la ruta C:/Apache24/modules/
-- Renombrar el archivo "mod_wsgi.pyd" por "mod_wsgi.so"
-- Abrir el archivo "C:/Apache24/conf/httpd.conf"
-- Agregar en el archivo la linea "LoadModule wsgi_module modules/mod_wsgi.so"
-- Reiniciar el servicio de apache usando el monitor de apache
+
+**Instrucciones:**
+
+    - Descomprimir mod_wsgi-4.5.19+ap24vc9-cp27-cp27m-.rar
+    - Dirigirse a la carpeta mod_wsgi-4.5.19+ap24vc9-cp27-cp27m-/mod_wsgi/server
+    - Copiar archivo "mod_wsgi.pyd"
+    - Pegar el archivo "mod_wsgi.pyd" en la ruta C:/Apache24/modules/
+    - Renombrar el archivo "mod_wsgi.pyd" por "mod_wsgi.so"
+    - Abrir el archivo "C:/Apache24/conf/httpd.conf"
+    - Agregar en el archivo la linea "LoadModule wsgi_module modules/mod_wsgi.so"
+    - Reiniciar el servicio de apache usando el monitor de apache
 
 Copiar la carpeta APIExpedientes a Apache
-Instrucciones:
-- Copiar la carpeta APIExpedientes en la ruta C:/Apache24/htdocs/
-- Editar el archivo wsgi contenida en la ruta C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/wsgi.py
-- Que la estructura del archivo quede de esta forma
 
-import os, sys
-import site
-site.addsitedir('C:/Python27/Lib/site-packages')
+**Instrucciones:**
 
-sys.path.append('C:/Apache24/htdocs/')
-sys.path.append('C:/Apache24/htdocs/API-Usuarios/APIExpedientes')
-sys.path.append('C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes')
+    - Copiar la carpeta APIExpedientes en la ruta C:/Apache24/htdocs/
+    - Editar el archivo wsgi contenida en la ruta C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/wsgi.py
+    - Que la estructura del archivo quede de esta forma
 
-os.environ["DJANGO_SETTINGS_MODULE"] = "APIExpedientes.settings"
+    import os, sys
+    import site
+    site.addsitedir('C:/Python27/Lib/site-packages')
+    
+    sys.path.append('C:/Apache24/htdocs/')
+    sys.path.append('C:/Apache24/htdocs/API-Usuarios/APIExpedientes')
+    sys.path.append('C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes')
 
-from django.core.wsgi import get_wsgi_application
-application = get_wsgi_application()
+    os.environ["DJANGO_SETTINGS_MODULE"] = "APIExpedientes.settings"
+    
+    from django.core.wsgi import get_wsgi_application
+    application = get_wsgi_application()
 
 -Editar el archivo Settings contenida en la ruta C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/settings.py
 - Agregar al final del archivo estas lineas
 
-STATICFILES_DIRS = (
-# BASE_DIR,
-)
-STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+    STATICFILES_DIRS = (
+    # BASE_DIR,
+    )
+    STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 -Buscar la linea DEBUG y ponerlo en False
 
-DEBUG = False
+    DEBUG = False
 
 - Crear dos carpetas con el nombre de "media" y "static" en la ruta "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/"
-
 
 Agregar el archivo wsgi contenida en la API de expedientes a Apache24
 - Abrir el archivo "C:/Apache24/conf/httpd.conf"
 - Agregar al final del archivo lo siguiente
 
-<IfModule wsgi_module>
-  WSGIScriptAlias / C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/wsgi.py
+    <IfModule wsgi_module>
+      WSGIScriptAlias / C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/wsgi.py
+    
+      WSGIPythonPath C:/Python27/Lib/site-packages
+    
+      WSGIPythonHome "C:/Python27"
+    
+      <Directory C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes >
+      <Files wsgi.py>
+        Require all granted
+      </Files>
+      </Directory>
 
-  WSGIPythonPath C:/Python27/Lib/site-packages
-
-  WSGIPythonHome "C:/Python27"
-
-  <Directory C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes >
-  <Files wsgi.py>
+Instrucciones:
+    Alias /media/ "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/media/"
+    Alias /static/ "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/static/"
+    
+    <Directory "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/media">
     Require all granted
-  </Files>
-  </Directory>
-
-  Alias /media/ "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/media/"
-  Alias /static/ "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/static/"
-
-  <Directory "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/media">
+    </Directory>
+    
+    <Directory "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/static">
     Require all granted
-  </Directory>
-
-  <Directory "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/static">
-    Require all granted
-  </Directory>
+    </Directory>
 
 
-</IfModule>
+    </IfModule>
 
 - Reiniciar el servicio de apache; para esto dirigirse al directorio de instalacion desde el CMD ""cd C:/Apache24/bin" y ejecutar el comando "httpd.exe -k restart".
 
 
 Agregar css de admistrador de Django
-- Dirigirse a la ruta "C:/Python27/Lib/site-packages/Django-1.11-py2.7.egg/django/contrib/admin/static"
-- Copiar la carpeta admin
-- Pegar la carpeta admin en la ruta "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/static"
+
+**Instrucciones:**
+
+    - Dirigirse a la ruta "C:/Python27/Lib/site-packages/Django-1.11-py2.7.egg/django/contrib/admin/static"
+    - Copiar la carpeta admin
+    - Pegar la carpeta admin en la ruta "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/static"
 
 ***
 ## Arquitectura del sistema
