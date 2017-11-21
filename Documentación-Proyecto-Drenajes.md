@@ -106,7 +106,7 @@ Copiar la carpeta APIExpedientes a Apache
 - Agregar al final del archivo estas lineas
 
     STATICFILES_DIRS = (
-    # BASE_DIR,
+    \# BASE_DIR,
     )
     STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
