@@ -103,10 +103,10 @@ Copiar la carpeta APIExpedientes a Apache
     application = get_wsgi_application()
 
 -Editar el archivo Settings contenida en la ruta C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/settings.py
-- Agregar al final del archivo estas lineas
+-Agregar al final del archivo estas lineas
 ~~~
     STATICFILES_DIRS = (
-    \# BASE_DIR,
+    # BASE_DIR,
     )
     STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 ~~~
@@ -115,12 +115,11 @@ Copiar la carpeta APIExpedientes a Apache
 
     DEBUG = False
 
-- Crear dos carpetas con el nombre de "media" y "static" en la ruta "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/"
-
-Agregar el archivo wsgi contenida en la API de expedientes a Apache24
-- Abrir el archivo "C:/Apache24/conf/httpd.conf"
-- Agregar al final del archivo lo siguiente
-
+-Crear dos carpetas con el nombre de "media" y "static" en la ruta "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/"
+-Agregar el archivo wsgi contenida en la API de expedientes a Apache24
+-Abrir el archivo "C:/Apache24/conf/httpd.conf"
+-Agregar al final del archivo lo siguiente
+~~~
     <IfModule wsgi_module>
     WSGIScriptAlias / C:/Apache24/htdocs/API-Usuarios/APIExpedientes/APIExpedientes/wsgi.py
     
@@ -133,7 +132,7 @@ Agregar el archivo wsgi contenida en la API de expedientes a Apache24
     Require all granted
     </Files>
     </Directory>
-
+~~~
 **Instrucciones:**
 
     Alias /media/ "C:/Apache24/htdocs/API-Usuarios/APIExpedientes/media/"
