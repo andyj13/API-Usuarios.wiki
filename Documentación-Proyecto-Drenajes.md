@@ -37,19 +37,21 @@ La topología actual es tipo **árbol**, permitiendo la correcta distribución d
 
 ***
 ## Arquitectura del sistema
+La arquitectura de este sistema es una arquitectura orientada a servicios (SOA), es decir que consta de una aplicación que se encarga únicamente de manejar los datos de la base datos (API), y por otro lado se tendrá la aplicación web que brindará el entorno visual para que todos los usuarios de la Dirección de Drenajes empiecen a tener control digitalizado de toda su información.
+Viendo el sistema ya como una aplicación, consta de dos carpetas principales, una para la API (Interfaz de Programación de Aplicaciones. Del inglés) llamada "API-Usuarios" y otra para la aplicación web llamada "DrenajesWebInterfaz". Más adelante se detallará el contenido de ambas carpetas.
 
-### **Diseño del modelo de datos**
-#### Aspectos Generales
-Tecnologías utilizadas y/o lenguajes de programación.
+### **Tecnologías utilizadas y/o lenguajes de programación**
 * HTML
 * Python
 * Apache
 * JavaScript
 
+### **Diseño de la estructura de la api**
+La api fue creada con el lenguaje python, con un marco de trabajo llamado DJango en su version 1.11, la cual se encarga de definir una estructura para un proyecto hecho en python, a continuación maś detalles:
+
 ![alt text][logo]
 
 [logo]: https://www.python.org/static/opengraph-icon-200x200.png
-
 
 El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del todo el proyecto. Su nombre no afecta a Django; por tanto es posible renombrarlo con el nombre que el usuario desee.
 
@@ -63,9 +65,6 @@ El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del t
 + **subdirectorios/urls.py:** En este fichero están las declaraciones de direcciones URL del proyecto Django; es como una “tabla de contenido” de la web generada por Django.
 
 + **subdirectorios/wsgi.py:** Es el punto de entrada para los servidores web compatibles con WSGI (Web Server Gateway Interface)
-
-### **Descripción de procesos y servicios ofrecidos por el sistema**
-
 
 ### **Especificación técnica de la API**
 #### App Padrón de Usuarios
@@ -103,6 +102,15 @@ La aplicación tiene como objetivo automatizar las tareas conscernientes al regi
 
 #### **EndPoints**
 
+
+### **Diseño de la estructura de la interfaz web**
+La aplicación web fue desarrollada con el lenguaje JavaScript, mediante el apoyo de un marco de trabajo llamado AngularJs en su versión 1.6 la cual se encarga de generar la estructura de un proyecto de JavaScritp, la cual se describe a continuación:
+
+![alt text][logo]
+
+[logo]: http://www.script-tutorials.com/demos/359/thumb.png
+
+### **Descripción de procesos y servicios ofrecidos por el sistema**
 
 ### Autenticación
 
