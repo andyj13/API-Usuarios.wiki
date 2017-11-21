@@ -43,20 +43,18 @@ Instalar Python 32 Bits
 Paquete de anaconda de 32 bits
 
 **Instrucciones:**
-{
 
-        - Instalar para todos los Usuarios
-        - Marcar las dos opciones que aparecen
-        - Esperar a que se termine de instalar
-        - Abrir CMD
-        - Instalar Dependencias
-        - Django==1.11.6
-        - django-tastypie==0.14.0
-        - django-cors-headers==2.1.0
-        - django-oauth-toolkit==1.0.0
-        - MySQL-python==1.2.5
+    - Instalar para todos los Usuarios
+    - Marcar las dos opciones que aparecen
+    - Esperar a que se termine de instalar
+    - Abrir CMD
+    - Instalar Dependencias
+    - Django==1.11.6
+    - django-tastypie==0.14.0
+    - django-cors-headers==2.1.0
+    - django-oauth-toolkit==1.0.0
+    - MySQL-python==1.2.5
 
-}
 Descargar Apache 32 Bits Version 2.4.9
 Instrucciones:
 - Descomprimir rar
