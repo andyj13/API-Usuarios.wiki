@@ -33,23 +33,21 @@ una de estas áreas.
 
 La topología actual es tipo **árbol**, permitiendo la correcta distribución de cada departamento y la rápida comunicación entre los departamentos que comparten información complementaria.
 
-#### Instalación Aplicación
-
 ***
 ## Arquitectura del sistema
-La arquitectura de este sistema es una arquitectura orientada a servicios (SOA), es decir que consta de una aplicación que se encarga únicamente de manejar los datos de la base datos (API), y por otro lado se tendrá la aplicación web que brindará el entorno visual para que todos los usuarios de la Dirección de Drenajes empiecen a tener control digitalizado de toda su información. Viendo el sistema ya como una aplicación, consta de dos carpetas principales, una para la API (Interfaz de Programación de Aplicaciones. Del inglés) llamada "API-Usuarios" y otra para la aplicación web llamada "DrenajesWebInterfaz". Más adelante se detallará el contenido de ambas carpetas.
 
-### **Tecnologías utilizadas y/o lenguajes de programación**
+### **Diseño del modelo de datos**
+#### Aspectos Generales
+Tecnologías utilizadas y/o lenguajes de programación.
 * HTML
 * Python
 * Apache
 * JavaScript
 
-### **Diseño de la estructura de la api**
-La api fue creada con el lenguaje python, con un marco de trabajo llamado DJango en su version 1.11, la cual se encarga de definir una estructura para un proyecto hecho en python, a continuación maś detalles:
 ![alt text][logo]
 
 [logo]: https://www.python.org/static/opengraph-icon-200x200.png
+
 
 El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del todo el proyecto. Su nombre no afecta a Django; por tanto es posible renombrarlo con el nombre que el usuario desee.
 
@@ -63,6 +61,9 @@ El directorio superior API-Usuarios/ es simplemente la carpeta contenedora del t
 + **subdirectorios/urls.py:** En este fichero están las declaraciones de direcciones URL del proyecto Django; es como una “tabla de contenido” de la web generada por Django.
 
 + **subdirectorios/wsgi.py:** Es el punto de entrada para los servidores web compatibles con WSGI (Web Server Gateway Interface)
+
+### **Descripción de procesos y servicios ofrecidos por el sistema**
+
 
 ### **Especificación técnica de la API**
 #### App Padrón de Usuarios
@@ -404,34 +405,70 @@ POST: información para crear el estado
 			}
 		}
 
-### **Diseño de la estructura de la interfaz web**
-La aplicación web fue desarrollada con el lenguaje JavaScript, mediante el apoyo de un marco de trabajo llamado AngularJs en su versión 1.6 la cual se encarga de generar la estructura de un proyecto de JavaScritp, la cual se describe a continuación:
-
-![alt text][logo1]
-
-[logo1]: http://www.script-tutorials.com/demos/359/thumb.png
-
-La carpeta DrenajesWebInterfaz/ es la que contiene todo el proyecto, dicho de otra forma, es el proyecto y lleva dicho nombre. Esta carpeta a su vez contiene otras carpetas, de las cuales las únicas que nos interesan son las carpetas "app" y "bower_components", las cuales se detallan a continuación:
-
-+ **app:** esta carpeta contiene la aplicación como tal, para esto se generan otras carpetas, de las cuales las que nos importan son las carpetas:
-  + *scripts:* que es la carpeta más importante ya que contiene todos los archivos con código de JavaScript, como por ejemplo app.js que viene siendo la "médula espinal" de la aplicación. Y luego está la carpeta "controllers", donde están almacenados los archivos que dan funcionalidad a las diferentes pantallas de la aplicación.
-  + *src, styles y views:* contienen archivos estáticos que forman el diseño y los efectos de las pantallas.
-
-
-+ **bower_components:** esta carpeta contiene en esencia lo que es la herramienta angularjs, que es el responsable de que funcionen los archivos en las carpetas ya mencionadas.
-
-### **Descripción de procesos y servicios ofrecidos por el sistema**
 
 ### Autenticación
 
 **Autenticación con JSON Web Tokens**  
 El estándar para este tipo de autenticación es utilizar JSON Web Tokens (JWT). Cada petición HTTP que haga el usuario va acompañada de un Token en la cabecera. Este Token no es más que una firma cifrada que permite a nuestro API identificar al usuario.
+
+
 #### Seguridad
+
+Actualmente internet tiene todo tipo de información al alcance de las personas. Esto es una gran ventaja y es reflejo de lo que la era de la información representa para la humanidad. Sin embargo, también existe software malicioso y algunas formas en las que personas roban identidades, husmean información y “hackean” sitios.
+Por lo tanto, el desarrollador web debe implementar seguridad, lo que es cada vez más difícil ya que, al encontrar los atacantes una sola vulnerabilidad, se pone en riesgo la información.
+Django intenta mitigar esta dificultad. Está diseñado para proteger las aplicaciones automáticamente de muchos de los errores de seguridad comunes que cometen los nuevos (e incluso los experimentados) desarrolladores Web. Aun así, es importante entender de qué se tratan dichos problemas y cómo es que Django los soluciona y proporciona seguridad.
+Django toma en cuenta algunos de los ataques y métodos para vulnerar una aplicación web:
+
++ **Django vs Inyección SQL**
+
+	Como sabemos, es un ataque en el cual se insertan algunos códigos arbitrarios de SQL en GET/POST o URLs.
+La API de base de datos de Django permite escapar de todos estos parámetros especiales de SQL, de acuerdo a las convenciones de uso de comillas del servidor de base de datos que se esté usando (por ejemplo PostgreSQL o MySQL).
+Django provee funciones (como por ejemplo django.db.backend.quote_name, la cual escapará el identificador de acuerdo al esquema de uso de comillas de la base de datos actual).
+
++ **Django vs Cross-site Request Forgery**
+
+	Llamado en español Falsificación de peticiones inter-sitio, sucede cuando un sitio web malicioso engaña a los usuarios y los induce a visitar una URL desde un sitio ante el cual ya se han autenticado (sacando provecho de su condición de usuario ya autenticado).
+Django incluye herramientas para protegerse ante este tipo de ataques, a partir del paquete “django.contrib.csrf”.
+El paquete django.contrib.csrf contiene un solo módulo: middleware.py. Este módulo contiene una clase middleware Django: CsrfMiddleware la cual implemente protección contra este tipo de ataques.
+Para activar la protección  agregar ‘django.contrib.csrf.middleware.CsrfMiddleware’  a la variable de configuración MIDDLEWARE_CLASSES en el archivo de configuración.
+
++ **Django vs Session forging/hijacking**
+
+	Es una clase general de ataques sobre los datos de sesión de un usuario. Puede ser un ataque tipo man-in-the-middle (espiando datos de sesión mientras se viaja en una red), sesión forging (falsificando sesión simulando ser otro usuario), ataque de falsificación de cookies (que en teoría no deberían ser modificables).
+Una forma de evitar esta vulnerabilidad es evitar que las URLs contengan información de las sesiones. Esto es algo de lo que el framework de Django simplemente no permite, por lo que está cubierta dicha vulnerabilidad.
+Además, el framework de Django no permite almacenar datos en cookies de forma directa (request.session).
+Cabe destacar que, además, Django incluye protección contra un ataque de sesiones de fuerza bruta. Los identificadores de sesión se almacenan como hashes (en vez de números secuenciales) lo que previene un ataque por fuerza bruta. Un usuario siempre obtendrá un nuevo  identificador de sesión si intenta usar uno no existente, lo que previene la session fixation.
+
++ **Otros recursos de seguridad de Django**
+
+	Además, Django cuenta con otras herramientas que permiten asegurar las aplicaciones, tales como:
+
+	+ **Funciones de mail incluidas en Django (django.core.mail)**, que no permiten saltos de línea en ninguno de los campos usados para constuir cabeceras (direcciones de y para, más asunto). Todas ellas manejadas por una excepción (BadHeaderError).
+	+ **Atributo ModelAdmin.readonly_fields en su administración.** Esto permite visualizar los campos del modelo (model Fields) y atributos del modelo (Atributes Field). Esto para evitar una vulnerabilidad de uso de ataques exploit XSS. Así que, cada atributo del modelo utilizado como readonly_fields que no forma parte de los campos del modelo, dejará de ser escapado incluso si este atributo no está marcado como seguro (safe).
+
+
 
 ***
 ## Aspectos relevantes
 
 ### Autores
+![alt text](http://idgt.url.edu.gt/guatemalamemoriaviva/wp-content/uploads/logo_universidad_rafael_landivar.png)
+
+Universidad Rafael Landivar, Campus Quetzaltenango, facultad de Ingeniería, carrera de Ingeniería en informática y sistemas.
+
+Estudiantes del X ciclo.
+
+Curso: Proyectos de ingeniería en informática y sistemas II.
+
+Catedrático: Ing. Dhaby Xiloj.
+
+Director del proyecto: Kevin Velásquez.
+
+Director de backend: Andy Velásquez.
+
+Director de frontend: Raúl Espinoza.
+
+
 ### Licencias
 **GPL**
 Es la licencia de derecho de autor más ampliamente usada en el mundo del software libre y código abierto,y garantiza a los usuarios finales (personas, organizaciones, compañías) la libertad de usar, estudiar, compartir (copiar) y modificar el software.
@@ -519,4 +556,4 @@ JavaScript, CSS y Node.js.
 
 + **¿Qué necesito para instalar mi aplicación?**
 
-  Esta en el documento.
+ 
